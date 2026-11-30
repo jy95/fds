@@ -9,10 +9,11 @@ import java.util.Locale;
 import org.hl7.fhir.r5.model.Dosage;
 import org.hl7.fhir.r5.model.MedicationRequest;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.IParser;
@@ -57,27 +58,26 @@ public class DosageMarkdownR5 implements DosageMarkdown<DosageAPIR5, Dosage> {
     }
 
     /** {@inheritDoc} */
-    @Override
+@Override
     public List<Dosage> getDosageFromJson(Path jsonFile) throws IOException {
         String dosageJson = Files.readString(jsonFile).trim();
-        JsonNode dosageNode = MAPPER.readTree(dosageJson);
-
-        // Ensure it's an array
-        ArrayNode dosageArray = dosageNode.isArray()
-            ? (ArrayNode) dosageNode
-            : MAPPER.createArrayNode().add(dosageNode);
-
-        // Deep copy the base template
-        ObjectNode workingCopy = BASE_TEMPLATE.deepCopy();
-
-        // Inject dosage data into the template
-        workingCopy.set("dosageInstruction", dosageArray);
-
-        // Convert back to MedicationRequest
-        String finalJson = MAPPER.writeValueAsString(workingCopy);
+        String finalJson;
+    
+        try {
+            JsonNode dosageNode = MAPPER.readTree(dosageJson);
+    
+            ArrayNode dosageArray = dosageNode.isArray()
+                ? (ArrayNode) dosageNode
+                : MAPPER.createArrayNode().add(dosageNode);
+    
+            ObjectNode workingCopy = BASE_TEMPLATE.deepCopy();
+            workingCopy.set("dosageInstruction", dosageArray);
+            finalJson = MAPPER.writeValueAsString(workingCopy);
+        } catch (JacksonException e) {
+            throw new IOException("Unable to process dosage JSON: " + jsonFile, e);
+        }
+    
         MedicationRequest mr = JSON_PARSER.parseResource(MedicationRequest.class, finalJson);
-
-        // Return the dosage
         return mr.getDosageInstruction();
     }
 
