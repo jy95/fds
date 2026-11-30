@@ -20,7 +20,7 @@ import java.util.stream.Stream;
 import org.hl7.fhir.r5.model.Dosage;
 import org.hl7.fhir.r5.model.MedicationRequest;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.IParser;
