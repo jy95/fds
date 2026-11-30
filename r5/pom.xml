@@ -22,11 +22,6 @@
 			<artifactId>hapi-fhir-structures-r5</artifactId>
 			<version>${hapi.fhir.version}</version>
 		</dependency>
-		<dependency>
-			<groupId>com.fasterxml.jackson.core</groupId>
-			<artifactId>jackson-databind</artifactId>
-			<version>${jackson.databind.version}</version>
-		</dependency>
 		<!-- Add the common module dependency -->
 		<dependency>
 			<groupId>io.github.jy95.fds</groupId>
