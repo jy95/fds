@@ -9,10 +9,10 @@ import java.util.Locale;
 import org.hl7.fhir.r5.model.Dosage;
 import org.hl7.fhir.r5.model.MedicationRequest;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.IParser;
@@ -72,23 +72,22 @@ import io.github.jy95.fds.r5.config.FDSConfigR5;
 
         // Inject dosage data into the template
 <span class="fc" id="L74">        workingCopy.set(&quot;dosageInstruction&quot;, dosageArray);</span>
-
         // Convert back to MedicationRequest
-<span class="fc" id="L77">        String finalJson = MAPPER.writeValueAsString(workingCopy);</span>
-<span class="fc" id="L78">        MedicationRequest mr = JSON_PARSER.parseResource(MedicationRequest.class, finalJson);</span>
-
+<span class="fc" id="L76">        String finalJson = MAPPER.writeValueAsString(workingCopy);</span>
+<span class="fc" id="L77">        MedicationRequest mr = JSON_PARSER.parseResource(MedicationRequest.class, finalJson);</span>
+        
         // Return the dosage
-<span class="fc" id="L81">        return mr.getDosageInstruction();</span>
+<span class="fc" id="L80">        return mr.getDosageInstruction();</span>
     }
 
     /**
      * The JSON parser for parsing dosage data.
      */
     private static ObjectNode createJsonTemplate() {
-<span class="fc" id="L88">        ObjectNode root = MAPPER.createObjectNode();</span>
-<span class="fc" id="L89">        root.put(&quot;resourceType&quot;, &quot;MedicationRequest&quot;);</span>
-<span class="fc" id="L90">        root.set(&quot;dosageInstruction&quot;, MAPPER.createArrayNode());</span>
-<span class="fc" id="L91">        return root;</span>
+<span class="fc" id="L87">        ObjectNode root = MAPPER.createObjectNode();</span>
+<span class="fc" id="L88">        root.put(&quot;resourceType&quot;, &quot;MedicationRequest&quot;);</span>
+<span class="fc" id="L89">        root.set(&quot;dosageInstruction&quot;, MAPPER.createArrayNode());</span>
+<span class="fc" id="L90">        return root;</span>
     }
     
 }
