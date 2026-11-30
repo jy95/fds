@@ -9,10 +9,10 @@ import java.util.Locale;
 import org.hl7.fhir.r5.model.Dosage;
 import org.hl7.fhir.r5.model.MedicationRequest;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.IParser;
@@ -72,11 +72,10 @@ public class DosageMarkdownR5 implements DosageMarkdown<DosageAPIR5, Dosage> {
 
         // Inject dosage data into the template
         workingCopy.set("dosageInstruction", dosageArray);
-
         // Convert back to MedicationRequest
         String finalJson = MAPPER.writeValueAsString(workingCopy);
         MedicationRequest mr = JSON_PARSER.parseResource(MedicationRequest.class, finalJson);
-
+        
         // Return the dosage
         return mr.getDosageInstruction();
     }
